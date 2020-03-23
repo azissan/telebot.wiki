@@ -4,6 +4,7 @@
   * [Configuration](#aggregator_config)
     * [Logging](#aggregator_log)
     * [Initialize](#aggregator_initialize)
+    * [Automatic delete cron job](#aggregator_delete_config)
   * Test
 ## Aggregator
 #### Aggregator_Installation
@@ -20,15 +21,12 @@ This instruction need docker & docker-compose installed on your VM, follow this 
         $ unzip telegram-message-aggregator.zip
         $ cd telegram-message-aggregator/src/
 
-***
-
 ##### Step 2
 * Create docker image for Python 3.7, telegram_aggregator, PostgreSql 12, Nginx 1.17
 
         $ docker-compose build
         $ docker-compose up -d
 
-***
 
 ##### Step 3
 * Run a command in django_telegram_aggregator container
@@ -78,8 +76,6 @@ logging.basicConfig(
 ```
 Here is for creating log file with name `aggregator.log` in directory `...../src/telegramMessageProvider`, log file will generate automatically with maximum size 4 MB, with `backupCount=1` which mean after file size is achive maximum size(4 MB) `aggregator.log` will renamed to `aggregator.log.1` (will replace if this exist) then will generate new `aggregator.log` and so on
 
-***
-
 ##### aggregator_initialize
 ```python
 
@@ -96,9 +92,7 @@ init_url_alarm = 'https://<your-ip-addres/something'
 
 `init_url_alarm` is API end point `Alarm` on UIM
 
-***
-
-##### aggregator_delete_object
+##### aggregator_delete_config
 
 ```python
 
@@ -110,8 +104,43 @@ Alarm.objects.filter(time_stamp__lte=timezone.localtime(timezone.now() - timedel
 ```
 These code will delete every data in database which is 3 days old, example today is 23 March 2020 then `timedelta(days=3)` will do subtraction with 3 days so application will delete data which is 20 March 2020.
 
+##### aggregator_schedule
 
+```python
+# aggregator/updater.py
 
+#delete counter and alarm
+    scheduler.add_job(views.delete_counter_and_alarm, 'cron', hour=0, minute = 1)
+    
+#Counter
+    #CEE
+    scheduler.add_job(views.request_post_cee_cpu, 'interval', seconds=30)
+    ...
+
+#Alarm
+    scheduler.add_job(views.request_post_alarm, 'interval', seconds=30)
+
+```
+
+* Delete scheduler `scheduler.add_job(views.delete_counter_and_alarm, 'cron', hour=0, minute = 1)`
+
+  This code will run delete job automatically based on `hour` and `minute`.
+
+  `hour=0, minute = 1` means will run delete schedule every day at 00:01
+
+  you can change this with `hour=<0-23>` and `minute=<0-59>`
+
+* Request Counter scheduler `scheduler.add_job(views.request_post_cee_cpu, 'interval', seconds=30)`
+
+  This code will run request POST to UIM based on `seconds`.
+
+  `seconds=30` means will run request POST schedule every 30 seconds
+
+  you can change this with `seconds=<0-59>`
+
+* scheduler.add_job(views.request_post_alarm, 'interval', seconds=30)
+    
+***
 
 
 
