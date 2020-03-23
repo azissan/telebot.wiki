@@ -94,7 +94,7 @@ init_url_alarm = 'https://<your-ip-addres/something'
 
 `init_url` is API end point `Counter` on UIM
 
-`init_url_alarm is API end point `Alarm` on UIM
+`init_url_alarm` is API end point `Alarm` on UIM
 
 ***
 
