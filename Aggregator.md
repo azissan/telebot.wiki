@@ -149,3 +149,19 @@ Here is for creating log file with name `aggregator.log` in directory `...../src
 
 ***
 
+#### Test
+To start test Aggregator you need to run a command in django_telegram_aggregator container with this:
+
+    $ docker exec -it django_telegram_aggregator bash
+
+Then run this:
+
+    # python manage.py test
+
+You should see output similar to the follow if all test is pass
+
+    ----------------------------------------------------------------------
+    Ran 15 tests in 0.120s
+
+    OK
+    Destroying test database for alias 'default'...
