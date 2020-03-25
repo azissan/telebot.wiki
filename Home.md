@@ -1,6 +1,6 @@
 # Introduction
 
-This Wiki will cover [Aggregator](https://github.com/azissan/telebot/wiki/Aggregator) and [Provider](#provider) documentation.
+This Wiki will cover [Aggregator](https://github.com/azissan/telebot/wiki/Aggregator) and [Provider](https://github.com/azissan/telebot/wiki/Provider) documentation.
 
 `Aggregator` is web application for saving requested JSON data which is sent by UIM, enable you to allow or disallow provider for getting available data. Build with python 3.7, Django 2.2.7, Postgresql.
 
