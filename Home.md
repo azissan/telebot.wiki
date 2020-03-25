@@ -1,6 +1,6 @@
 # Introduction
 
-This page will cover [Aggregator](#aggregator) and [Provider](#provider) documentation.
+This Wiki will cover [Aggregator](#aggregator) and [Provider](#provider) documentation.
 
 `Aggregator` is web application for saving requested JSON data which is sent by UIM, enable you to allow or disallow provider for getting available data. Build with python 3.7, Django 2.2.7, Postgresql.
 
@@ -24,7 +24,7 @@ The picture below will explain how `aggregator` and `provider` works together:
     * [Automatic delete cron job](#aggregator_delete_config)
     * [Schedule](#aggregator_schedule)
     * [Logging](#aggregator_log)
-  * Test
+  * [Test](#aggregator_test
 ## Aggregator
 #### Aggregator_Installation
 This instruction need docker & docker-compose installed on your VM, follow this instruction to [install docker](https://github.com/azissan/telebot/wiki/Install-docker-&-docker-compose-on-Ubuntu-16.04)
