@@ -89,8 +89,8 @@ This instruction need docker & docker-compose installed on your VM, follow this 
 # aggregator/views.py
 
 init_auth=('username', 'password')
-init_url = 'https://<your-ip-address>/something'
-init_url_alarm = 'https://<your-ip-addres/something'
+init_url = 'https://<UIM-ip-address>/something'
+init_url_alarm = 'https://<UIM-ip-addres/something'
 ```
 
 `init_auth` is for input authentication on UIM, 
