@@ -1,10 +1,29 @@
+# Introduction
+
+This page will cover [Aggregator](#aggregator) and [Provider](#provider) documentation.
+
+`Aggregator` is web application for saving requested JSON data which is sent by UIM, enable you to allow or disallow provider for getting available data. Build with python 3.7, Django 2.2.7, Postgresql.
+
+`Provider` is web application for saving requested JSON data which is sent by aggregator then will send data as message to Telegram Bot. Build with python 3.7, Django 2.2.7, Postgresql.
+
+The picture below will explain how `aggregator` and `provider` works together:
+
+![alt text](https://github.com/azissan/telebot/blob/master/intro_diagram.png "Simple Diagram")
+
+    1. Aggregator send POST request to UIM
+    2. UIM will send JSON data to aggregator and then aggregator will save data to database
+    3. Provider send GET request to aggregator
+    4. Aggregator send available data which is allow to provider
+    5. Provider send available data as message to telegram Bot in group chat
+
 ## Table of contents:
 * [Aggregator](#aggregator)
   * [Installation](#aggregator_installation)
   * [Configuration](#aggregator_config)
-    * [Logging](#aggregator_log)
     * [Initialize](#aggregator_initialize)
     * [Automatic delete cron job](#aggregator_delete_config)
+    * [Schedule](#aggregator_schedule)
+    * [Logging](#aggregator_log)
   * Test
 ## Aggregator
 #### Aggregator_Installation
@@ -63,18 +82,6 @@ This instruction need docker & docker-compose installed on your VM, follow this 
 ***
 
 #### Aggregator_Config
-##### aggregator_log
-```python
-
-# aggregator/views.py
-
-logging.basicConfig(
-        handlers=[RotatingFileHandler('aggregator.log', maxBytes=4000000, backupCount=1)],
-        level=logging.DEBUG,
-        format="[%(asctime)s] %(levelname)s [%(name)s.%(funcName)s:%(lineno)d] %(message)s")
-
-```
-Here is for creating log file with name `aggregator.log` in directory `...../src/telegramMessageProvider`, log file will generate automatically with maximum size 4 MB, with `backupCount=1` which mean after file size is achive maximum size(4 MB) `aggregator.log` will renamed to `aggregator.log.1` (will replace if this exist) then will generate new `aggregator.log` and so on
 
 ##### aggregator_initialize
 ```python
@@ -122,7 +129,7 @@ These code will delete every data in database which is 3 days old, example today
 
 ```
 
-* Delete scheduler `scheduler.add_job(views.delete_counter_and_alarm, 'cron', hour=0, minute = 1)`
+* Delete schedule `scheduler.add_job(views.delete_counter_and_alarm, 'cron', hour=0, minute = 1)`
 
   This code will run delete job automatically based on `hour` and `minute`.
 
@@ -130,7 +137,7 @@ These code will delete every data in database which is 3 days old, example today
 
   you can change this with `hour=<0-23>` and `minute=<0-59>`
 
-* Request Counter scheduler `scheduler.add_job(views.request_post_cee_cpu, 'interval', seconds=30)`
+* Request Counter schedule `scheduler.add_job(views.request_post_cee_cpu, 'interval', seconds=30)`
 
   This code will run request POST to UIM based on `seconds`.
 
@@ -138,60 +145,35 @@ These code will delete every data in database which is 3 days old, example today
 
   you can change this with `seconds=<0-59>`
 
-* scheduler.add_job(views.request_post_alarm, 'interval', seconds=30)
-    
-***
+* Request Alarm schedule `scheduler.add_job(views.request_post_alarm, 'interval', seconds=30)`
 
+    This code will run request POST to UIM based on `seconds`.
 
+  `seconds=30` means will run request POST schedule every 30 seconds
 
+  you can change this with `seconds=<0-59>`
 
-
-
-## Installation
-
-Use the package manager [pip](https://pip.pypa.io/en/stable/) to install foobar.
-
-```bash
-pip install foobar
-```
-
-## Usage
-
+##### aggregator_log
 ```python
-import foobar
 
-foobar.pluralize('word') # returns 'words'
-foobar.pluralize('goose') # returns 'geese'
-foobar.singularize('phenomena') # returns 'phenomenon'
+# aggregator/views.py
+
+logging.basicConfig(
+        handlers=[RotatingFileHandler('aggregator.log', maxBytes=4000000, backupCount=1)],
+        level=logging.DEBUG,
+        format="[%(asctime)s] %(levelname)s [%(name)s.%(funcName)s:%(lineno)d] %(message)s")
+
 ```
+Here is for creating log file with name `aggregator.log` in directory `...../src/telegramMessageProvider`, log file will generate automatically with maximum size 4 MB, with `backupCount=1` which mean after file size is achive maximum size(4 MB) `aggregator.log` will renamed to `aggregator.log.1` (will replace if this exist) then will generate new `aggregator.log` and so on
 
-## Contributing
-Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
-
-Please make sure to update tests as appropriate.
-
-## License
-[MIT](https://choosealicense.com/licenses/mit/)
 ***
-***
+
+
+
+
+
+
 
 ## Provider
 
 
-# Introduction
-
-This page will cover [Aggregator](#aggregator) and [Provider](#provider) documentation.
-
-`Aggregator` is web application for saving requested JSON data which is sent by UIM, enable you to allow or disallow provider for getting available data. Build with python 3.7, Django 2.2.7, Postgresql.
-
-`Provider` is web application for saving requested JSON data which is sent by aggregator then will send data as message to Telegram Bot. Build with python 3.7, Django 2.2.7, Postgresql.
-
-The picture below will explain how `aggregator` and `provider` works together:
-
-![alt text](https://github.com/azissan/telebot/blob/master/intro_diagram.png "Simple Diagram")
-
-    1. Aggregator send POST request to UIM
-    2. UIM will send JSON data to aggregator and then aggregator will save data to database
-    3. Provider send GET request to aggregator
-    4. Aggregator send available data which is allow to provider
-    5. Provider send available data as message to telegram Bot in group chat
