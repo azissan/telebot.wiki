@@ -62,7 +62,7 @@ This instruction need docker & docker-compose installed on your VM, follow this 
 ##### Initialize
 ```python
 
-# aggregator/views.py
+# aggregator/views.py line 63
 
 init_auth=('username', 'password')
 init_url_counter = 'https://<UIM-ip-address>/something'
@@ -79,28 +79,28 @@ init_url_alarm = 'https://<UIM-ip-addres/something'
 
 ```python
 
-# aggregator/views.py
+# aggregator/views.py line 411
 
 Counter.objects.filter(time_stamp__lte=timezone.localtime(timezone.now() - timedelta(days=3))).delete()
 Alarm.objects.filter(time_stamp__lte=timezone.localtime(timezone.now() - timedelta(days=3))).delete()
 
 ```
-These code will delete every data in database which is 3 days old, example today is 23 March 2020 then `timedelta(days=3)` will do subtraction with 3 days so application will delete data which is 20 March 2020.
+These code will delete every data in database which is 3 days old, for example if today is 23 March 2020 then `timedelta(days=3)` will do subtraction with 3 days so application will delete data which is 20 March 2020.
 
 ##### Schedule
 
 ```python
 # aggregator/updater.py
 
-#delete counter and alarm
+#Delete counter and alarm
     scheduler.add_job(views.delete_counter_and_alarm, 'cron', hour=0, minute = 1)
     
-#Counter
+#Request Counter Schedule
     #CEE
     scheduler.add_job(views.request_post_cee_cpu, 'interval', seconds=30)
     ...
 
-#Alarm
+#Request Alarm Schedule
     scheduler.add_job(views.request_post_alarm, 'interval', seconds=30)
 
 ```
@@ -109,7 +109,7 @@ These code will delete every data in database which is 3 days old, example today
 
   This code will run delete job automatically based on `hour` and `minute`.
 
-  `hour=0, minute = 1` means will run delete schedule every day at 00:01
+  `hour=0, minute = 1` means it will run delete schedule every day at 00:01
 
   you can change this with `hour=<0-23>` and `minute=<0-59>`
 
@@ -117,7 +117,7 @@ These code will delete every data in database which is 3 days old, example today
 
   This code will run request POST to UIM based on `seconds`.
 
-  `seconds=30` means will run request POST schedule every 30 seconds
+  `seconds=30` means it will run request POST schedule every 30 seconds
 
   you can change this with `seconds=<0-59>`
 
@@ -125,7 +125,7 @@ These code will delete every data in database which is 3 days old, example today
 
     This code will run request POST to UIM based on `seconds`.
 
-  `seconds=30` means will run request POST schedule every 30 seconds
+  `seconds=30` means it will run request POST schedule every 30 seconds
 
   you can change this with `seconds=<0-59>`
 
@@ -147,13 +147,9 @@ Here is for creating log file with name `aggregator.log` in directory `...../src
 #### Test
 To start test Aggregator you need to run a command in django_telegram_aggregator container with this:
 
-    $ docker exec -it django_telegram_aggregator bash
+    $ docker-compose exec django_telegram_aggregator python manage.py test
 
-Then run this:
-
-    # python manage.py test
-
-You should see output similar to the follow if all test is pass
+You should see output similar like this below if all test is pass
 
     ----------------------------------------------------------------------
     Ran 15 tests in 0.120s
