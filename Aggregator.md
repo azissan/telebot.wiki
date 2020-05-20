@@ -16,34 +16,29 @@ This instruction need docker & docker-compose installed on your VM, follow this 
         $ pwd
         /home/myuser
 
-* Extract telegram-message-aggregator.zip to home directory, then change directory to src
+* Clone source code from github repository 
 
-        $ unzip telegram-message-aggregator.zip
+        $ git clone https://github.com/jaya-p/tnpc-telebot-aggregator.git
         $ cd telegram-message-aggregator/src/
 
 ##### Step 2
-* Create docker image for Python 3.7, telegram_aggregator, PostgreSql 12, Nginx 1.17
+* Create docker image and container for Python 3.7, telegram_aggregator, PostgreSql 12, Nginx 1.17 and run it.
 
-        $ docker-compose build
         $ docker-compose up -d
 
-
 ##### Step 3
-* Run a command in django_telegram_aggregator container
-
-        $ docker exec -it django_telegram_aggregator bash
 
 * Creating new migrations to django models
 
-        # python manage.py migrate
+        $ docker-compose exec django_telegram_aggregator python manage.py migrate
 
 * Collects the django static files
 
-        # python manage.py collectstatic
+        # docker-compose exec django_telegram_aggregator python manage.py collectstatic
 
 * Finally, create super user for django admin
 
-        # python manage.py createsuperuser
+        # docker-compose exec django_telegram_aggregator python manage.py createsuperuser
 
   Then type username, email and password
 
