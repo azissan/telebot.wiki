@@ -65,13 +65,13 @@ This instruction need docker & docker-compose installed on your VM, follow this 
 # aggregator/views.py
 
 init_auth=('username', 'password')
-init_url = 'https://<UIM-ip-address>/something'
+init_url_counter = 'https://<UIM-ip-address>/something'
 init_url_alarm = 'https://<UIM-ip-addres/something'
 ```
 
 `init_auth` is for input authentication on UIM, 
 
-`init_url` is API end point `Counter` on UIM
+`init_url_counter` is API end point `Counter` on UIM
 
 `init_url_alarm` is API end point `Alarm` on UIM
 
