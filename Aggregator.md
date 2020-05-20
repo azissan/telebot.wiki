@@ -59,10 +59,14 @@ This instruction need docker & docker-compose installed on your VM, follow this 
 
 #### Configuration
 
+    Please note if you change the code you must to do this command below after finish editing.
+    $ docker-compose down
+    $ docker-compose up -d
+
 ##### Initialize
 ```python
 
-# aggregator/views.py line 63
+# aggregator/views.py line 64
 
 init_auth=('username', 'password')
 init_url_counter = 'https://<UIM-ip-address>/something'
