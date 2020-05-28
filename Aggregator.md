@@ -2,9 +2,9 @@
 * [Installation](#installation)
 * [Configuration](#configuration)
   * [Initialize](#initialize)
-  * [Automatic delete cron job](#delete_config)
+  * [Delete old data](#delete_config)
   * [Schedule](#schedule)
-  * [Logging](#logging)
+  * [Compute List](#compute_list)
 * [Test](#test)
 ## Aggregator
 #### Installation
@@ -36,7 +36,7 @@ This instruction need docker & docker-compose installed on your VM, follow this 
 
         # docker-compose exec django_telegram_aggregator python manage.py collectstatic
 
-* Finally, create super user for django admin
+* Create super user for django admin
 
         # docker-compose exec django_telegram_aggregator python manage.py createsuperuser
 
@@ -66,85 +66,90 @@ This instruction need docker & docker-compose installed on your VM, follow this 
 ##### Initialize
 ```python
 
-# aggregator/views.py line 64
+# src/telegramMessageAggregator/settings.py from line 18
 
-init_auth=('username', 'password')
-init_url_counter = 'https://<UIM-ip-address>/something'
-init_url_alarm = 'https://<UIM-ip-addres/something'
+UIM_AUTH_USER = 'username'
+UIM_AUTH_PASSWD = 'password'
+UIM_URL_COUNTER = 'https://<UIM-ip-address>/something'
+UIM_URL_ALARM = 'https://<UIM-ip-addres/something'
+
 ```
 
-`init_auth` is for input authentication on UIM, 
+`UIM_AUTH_USER` is for input UIM username and then password in `UIM_AUTH_PASSWD`
 
-`init_url_counter` is API end point `Counter` on UIM
+`UIM_URL_COUNTER` is API end point `Counter` on UIM
 
-`init_url_alarm` is API end point `Alarm` on UIM
+`UIM_URL_ALARM` is API end point `Alarm` on UIM
+
 
 ##### Delete_config
 
 ```python
 
-# aggregator/views.py line 411
+# src/telegramMessageAggregator/settings.py from line 26
 
-Counter.objects.filter(time_stamp__lte=timezone.localtime(timezone.now() - timedelta(days=3))).delete()
-Alarm.objects.filter(time_stamp__lte=timezone.localtime(timezone.now() - timedelta(days=3))).delete()
+DAYS = 3
 
 ```
-These code will delete every data in database which is 3 days old, for example if today is 23 March 2020 then `timedelta(days=3)` will do subtraction with 3 days so application will delete data which is 20 March 2020.
+This config will automatically delete data `Counter` and `Alarm` which is 3 days old, for example if today is 23 March 2020 it will do subtraction with 3 days so application will delete data which is 20 March 2020.
+
 
 ##### Schedule
 
 ```python
-# aggregator/updater.py
 
-#Delete counter and alarm
-    scheduler.add_job(views.delete_counter_and_alarm, 'cron', hour=0, minute = 1)
-    
-#Request Counter Schedule
-    #CEE
-    scheduler.add_job(views.request_post_cee_cpu, 'interval', seconds=30)
-    ...
+# src/telegramMessageAggregator/settings.py from line 29
 
-#Request Alarm Schedule
-    scheduler.add_job(views.request_post_alarm, 'interval', seconds=30)
+#CEE
+CEE_CPU_TIME = 30
+CEE_MEMORY_TIME = 30
+CEE_DISK_TIME = 30
 
+#ScaleIO
+SCALEIO_CPU_TIME = 30
+SCALEIO_MEMORY_TIME = 30
+SCALEIO_DISK_TIME = 30
+
+#HPE
+HPE_POWER_TIME = 30
+HPE_TEMPERATURE_TIME = 30
+
+#Juniper
+JUNIPER_CPU_TIME = 30
+JUNIPER_MEMORY_TIME = 30
+JUNIPER_INBOUND_TIME = 30
+JUNIPER_OUTBOUND_TIME = 30
+
+#ALARM
+ALARM_TIME = 30
 ```
+Setting timer for request POST to UIM for get json data then save to aggregator db. All of those in `seconds`
 
-* Delete schedule `scheduler.add_job(views.delete_counter_and_alarm, 'cron', hour=0, minute = 1)`
 
-  This code will run delete job automatically based on `hour` and `minute`.
-
-  `hour=0, minute = 1` means it will run delete schedule every day at 00:01
-
-  you can change this with `hour=<0-23>` and `minute=<0-59>`
-
-* Request Counter schedule `scheduler.add_job(views.request_post_cee_cpu, 'interval', seconds=30)`
-
-  This code will run request POST to UIM based on `seconds`.
-
-  `seconds=30` means it will run request POST schedule every 30 seconds
-
-  you can change this with `seconds=<0-59>`
-
-* Request Alarm schedule `scheduler.add_job(views.request_post_alarm, 'interval', seconds=30)`
-
-    This code will run request POST to UIM based on `seconds`.
-
-  `seconds=30` means it will run request POST schedule every 30 seconds
-
-  you can change this with `seconds=<0-59>`
-
-##### Logging
+##### Compute_list
 ```python
+# src/telegramMessageAggregator/settings.py from line 56
 
-# aggregator/views.py
+# CEE
+CEE_CPU_LIST = [1,2,3]
+CEE_MEMORY_LIST = [1,2,3]
+CEE_DISK_LIST = [1,2,3]
 
-logging.basicConfig(
-        handlers=[RotatingFileHandler('aggregator.log', maxBytes=4000000, backupCount=1)],
-        level=logging.DEBUG,
-        format="[%(asctime)s] %(levelname)s [%(name)s.%(funcName)s:%(lineno)d] %(message)s")
+#ScaleIO
+SCALEIO_CPU_LIST = [1,2]
+SCALEIO_MEMORY_LIST = [1,2]
+SCALEIO_DISK_LIST = [1,2]
 
+#HPE
+HPE_POWER_LIST = [1,2]
+HPE_TEMPERATURE_LIST = [1,2]
+
+#Juniper
+JUNIPER_CPU_LIST = [1,2]
+JUNIPER_MEMORY_LIST = [1,2]
+JUNIPER_INBOUND_LIST = [1,2]
+JUNIPER_OUTBOUND_LIST = [1,2]
 ```
-Here is for creating log file with name `aggregator.log` in directory `...../src/telegramMessageProvider`, log file will generate automatically with maximum size 4 MB, with `backupCount=1` which mean after file size is achive maximum size(4 MB) `aggregator.log` will renamed to `aggregator.log.1` (will replace if this exist) then will generate new `aggregator.log` and so on
 
 ***
 
