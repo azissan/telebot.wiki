@@ -55,8 +55,8 @@ AGGREGATOR_TOKEN = '<admin-aggregator-token>'
 ```python
 # telegram_message_provider/settings.py line 23
 
-BOT_TOKEN = '995067009:AAEOyrMFOKyoMmJTm3P120XjpFiTvrNe7ko'
-CHAT_ID = '225725469'
+BOT_TOKEN = '<bot_token>'
+CHAT_ID = '<chat_id>'
 SEND_TIMER = 30
 ```
 `CHAT_ID` is for telegram `chat_id`, click [here](#) to get `chat_id`
