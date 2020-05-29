@@ -3,8 +3,6 @@
 * [Configuration](#configuration)
   * [Initialize](#initialize)
   * [Automatic delete cron job](#delete_config)
-  * [Schedule](#schedule)
-  * [Logging](#logging)
 * [Test](#test)
 ## Provider
 #### Installation
