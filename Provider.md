@@ -2,7 +2,7 @@
 * [Installation](#installation)
 * [Configuration](#configuration)
   * [Initialize](#initialize)
-  * [Automatic delete cron job](#delete_config)
+  * [Delete old data](#delete_config)
 * [Test](#test)
 ## Provider
 #### Installation
