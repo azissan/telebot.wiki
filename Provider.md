@@ -48,7 +48,7 @@ AGGREGATOR_TOKEN = '<admin-aggregator-token>'
 ```
 `URL_AGGREGATOR` is for Aggregator IP address
 
-`AGGREGATOR_TOKEN` is for Aggregator admin token, get admin token on aggreagor click [here](https://github.com/azissan/telebot/wiki/Install-docker-&-docker-compose-on-Ubuntu-16.04)
+`AGGREGATOR_TOKEN` is for Aggregator admin token, get admin token on aggreagor click [here](https://github.com/azissan/telebot/wiki/Get-token-from-aggregator)
 
 ```python
 # telegram_message_provider/settings.py line 23
@@ -57,9 +57,9 @@ BOT_TOKEN = '<bot_token>'
 CHAT_ID = '<chat_id>'
 SEND_TIMER = 30
 ```
-`CHAT_ID` is for telegram `chat_id`, click [here](#) to get `chat_id`
+`CHAT_ID` is for telegram `chat_id`, click [here](https://github.com/azissan/telebot/wiki/Telegram-bot-setup) to get `chat_id`
 
-`BOT_TOKEN` is for telegram `bot_token`, click [here](#) to get `bot_token`
+`BOT_TOKEN` is for telegram `bot_token`, click [here](https://github.com/azissan/telebot/wiki/Telegram-bot-setup) to get `bot_token`
 
 `SEND_TIMER` is timer for BOT to send message to telegram chat in seconds
 
