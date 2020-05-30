@@ -57,9 +57,11 @@ BOT_TOKEN = '<bot_token>'
 CHAT_ID = '<chat_id>'
 SEND_TIMER = 30
 ```
-`CHAT_ID` is for telegram `chat_id`, click [here](https://github.com/azissan/telebot/wiki/Telegram-bot-setup) to get `chat_id`
+`CHAT_ID` is for telegram `chat_id`
 
-`BOT_TOKEN` is for telegram `bot_token`, click [here](https://github.com/azissan/telebot/wiki/Telegram-bot-setup) to get `bot_token`
+`BOT_TOKEN` is for telegram `bot_token`
+
+click [here](https://github.com/azissan/telebot/wiki/Telegram-bot-setup) to get `chat_id` and `bot_token`
 
 `SEND_TIMER` is timer for BOT to send message to telegram chat in seconds
 
