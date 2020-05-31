@@ -29,5 +29,8 @@ You will get result similar like this :
 ```
 `chat id` from result on top is `-123456820828` then copy to telegram-message-provider/settings.py
 
+If result is `{"ok":true,"result":[]}`, please remove and invite bot again.
+
+If result is `{"ok":false,"error_code":409,"description":"Conflict: terminated by other getUpdates request; make sure that only one bot instance is running"}`, please stop provider on container.
 
 
